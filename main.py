@@ -1,4 +1,3 @@
-"""Chương trình menu dòng lệnh bảng doanh số TGDĐ. Chạy: python main.py"""
 from doanh_so import (make_staff, format_staff, add_sales, remove_staff, ranking, best_and_worst,
                       count_kpi, average_sales)
 
@@ -6,7 +5,6 @@ EMPTY = "Chưa có nhân viên nào."
 
 
 def show_menu():
-    """Có sẵn. In menu chính."""
     print()
     print("===== TGDĐ QUẬN 7 - DOANH SỐ THÁNG =====")
     print("1. Xem bảng doanh số")
@@ -17,13 +15,11 @@ def show_menu():
 
 
 def print_rows(rows):
-    """In mỗi nhân viên một dòng có số thứ tự."""
     for position, employee in enumerate(rows, start=1):
         print(f"{position}. {format_staff(employee)}")
 
 
 def view_menu(staff):
-    """Chức năng 1, menu phụ: 1 theo thứ tự trong bảng, 2 xếp hạng doanh số giảm dần."""
     if not staff:
         print(EMPTY)
         return
@@ -39,7 +35,6 @@ def view_menu(staff):
 
 
 def update_menu(staff):
-    """Chức năng 2, menu phụ: 1 cộng doanh số đơn mới, 2 xóa nhân viên nghỉ việc."""
     print("1. Cộng doanh số đơn mới  2. Xóa nhân viên nghỉ việc")
     choice = input("Chọn cập nhật: ").strip()
     if choice not in ("1", "2"):
@@ -60,7 +55,6 @@ def update_menu(staff):
 
 
 def stats_menu(staff):
-    """Chức năng 4, menu phụ: 1 đếm nhân viên đạt KPI (hỏi ngưỡng), 2 doanh số trung bình."""
     if not staff:
         print(EMPTY)
         return
@@ -84,7 +78,6 @@ def stats_menu(staff):
 
 
 def main():
-    """Vòng lặp menu: đọc lựa chọn 1-5; lựa chọn sai in thông báo và hỏi lại."""
     staff = make_staff()
     while True:
         show_menu()
